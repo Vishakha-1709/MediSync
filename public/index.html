@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="MediSync predicts essential-medicine stock-outs, flags expiring stock and proposes safe transfers between healthcare facilities.">
+  <title>MediSync - Medicine Supply Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div>
+      <h1>MediSync</h1>
+      <p class="tagline">Prevent essential-medicine stock-outs before they happen.</p>
+    </div>
+    <p class="sim-note"><strong>Simulated data</strong> · as of <span id="today"></span></p>
+  </header>
+
+  <nav aria-label="Page sections" class="nav">
+    <ul>
+      <li><a href="#sec-risk">1. Stock-out risk</a></li>
+      <li><a href="#sec-expiry">2. Expiry</a></li>
+      <li><a href="#sec-transfers">3. Transfers</a></li>
+      <li><a href="#sec-procurement">4. Procurement</a></li>
+      <li><a href="#sec-explain">5. Explanation</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section aria-labelledby="h-overview" class="panel">
+      <h2 id="h-overview">Today's picture</h2>
+      <p id="summary" class="lead"></p>
+      <ul id="kpis" class="kpis" aria-label="Key figures"></ul>
+    </section>
+
+    <section aria-labelledby="h-scenario" class="panel">
+      <h2 id="h-scenario">What-if scenario</h2>
+      <p>Simulate a demand surge (for example an outbreak) and see how risks, transfers and purchases change.</p>
+      <div class="controls">
+        <div class="field">
+          <label for="surge">Demand surge: <output id="surge-out" for="surge">+0%</output></label>
+          <input id="surge" type="range" min="0" max="100" step="10" value="0">
+        </div>
+        <div class="field">
+          <label for="surge-medicine">Applies to</label>
+          <select id="surge-medicine"></select>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-risk" aria-labelledby="h-risk" class="panel">
+      <h2 id="h-risk">1. Predictive stock-out intelligence</h2>
+      <div class="controls">
+        <div class="field"><label for="filter-medicine">Medicine</label><select id="filter-medicine"></select></div>
+        <div class="field"><label for="filter-risk">Risk level</label><select id="filter-risk"></select></div>
+      </div>
+      <div id="risk-table"></div>
+    </section>
+
+    <section id="sec-expiry" aria-labelledby="h-expiry" class="panel">
+      <h2 id="h-expiry">2. Medicine expiry intelligence</h2>
+      <div id="expiry"></div>
+    </section>
+
+    <section id="sec-transfers" aria-labelledby="h-transfers" class="panel">
+      <h2 id="h-transfers">3. Smart redistribution proposals</h2>
+      <p>Drafts for authorised personnel. Nothing moves until a proposal is approved.</p>
+      <div id="transfers"></div>
+      <h3>Decision log</h3>
+      <ul id="audit" class="audit"></ul>
+    </section>
+
+    <section id="sec-procurement" aria-labelledby="h-proc" class="panel">
+      <h2 id="h-proc">4. Intelligent procurement planning</h2>
+      <div id="procurement"></div>
+    </section>
+
+    <section id="sec-explain" aria-labelledby="h-explain" class="panel">
+      <h2 id="h-explain">5. AI decision intelligence</h2>
+      <p>Choose "Explain" on any row in section 1 to see why, who and what to do.</p>
+      <div id="explain"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prototype using simulated data only. Recommendations support, and never replace, the judgement of authorised pharmacists.</p>
+  </footer>
+
+  <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
